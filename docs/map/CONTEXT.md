@@ -17,7 +17,7 @@
 Each card's frontmatter carries `status:` — `stub` (frontmatter only), `verified` (filled, with a date, commit and `path:line` citations) or `stale` (code moved on). `_index.md` files are generated; never edit them by hand:
 
 ```bash
-python -I docs/map/_tools/index.py docs/map/objects/content docs/map/objects/engine docs/map/objects/state docs/map/objects/audio docs/map/objects/cloud docs/map/objects/app
+python -I docs/map/_tools/index.py docs/map/objects/content docs/map/objects/engine docs/map/objects/state docs/map/objects/audio docs/map/objects/cloud docs/map/objects/app docs/map/processes
 python -I docs/map/_tools/links.py docs/map
 ```
 
@@ -27,5 +27,5 @@ python -I docs/map/_tools/links.py docs/map
 |---|---|
 | 1 catalog + stub cards | done |
 | 2 object cards filled | done: 21 cards verified 2026-12-06 @ 282c3ed7 |
-| 3 process cards (`processes/`) | not started; folder created only when the first card exists |
+| 3 process cards (`processes/`) | done: 4 cards verified 2026-12-06 @ 459a7e32 |
 | 4 change-impact index (`effects/`) | not started |

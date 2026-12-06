@@ -23,4 +23,6 @@ Cards for the nouns of this repo, so an agent can answer "what is X" and "what e
 | cloud | Supabase row and sync merge | [objects/cloud](objects/cloud/_index.md) |
 | app | routes and the service worker | [objects/app](objects/app/_index.md) |
 
+Processes (how things move: answering, syncing, changing content, deploying): [processes/_index.md](processes/_index.md).
+
 How to walk it, and what `live` / `leftover` / `ghost` mean: [CONTEXT.md](CONTEXT.md). Card rules: [_meta/schema.md](_meta/schema.md).
