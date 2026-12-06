@@ -29,6 +29,7 @@ No accounts or keys are needed: the app runs fully local. Cloud sync is optional
 Before opening a pull request:
 
 ```bash
+npm run format     # oxfmt: CI fails on unformatted code (src/data/ and *.md are not formatted)
 npm run lint       # oxlint: errors must be fixed, warnings are known debt
 npm test           # unit tests: engine, games, sync, phrase coverage
 npm run build      # type check (tsc --noEmit) + production build
