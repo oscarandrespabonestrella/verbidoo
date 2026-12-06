@@ -26,6 +26,6 @@ python -I docs/map/_tools/links.py docs/map
 | Slice | State |
 |---|---|
 | 1 catalog + stub cards | done |
-| 2 object cards filled | not started |
+| 2 object cards filled | done: 21 cards verified 2026-12-06 @ 282c3ed7 |
 | 3 process cards (`processes/`) | not started; folder created only when the first card exists |
 | 4 change-impact index (`effects/`) | not started |
