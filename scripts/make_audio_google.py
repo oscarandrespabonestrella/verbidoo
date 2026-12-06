@@ -65,9 +65,12 @@ def is_silent(wav_bytes: bytes) -> bool:
 
 def spoken_forms(text: str) -> list[str]:
     """What to send, in order, until one is not silent. A bare word ("dire", "pouvoir") can come out clipped,
-    garbled or silent; a closing period makes it a complete utterance. The clip name still comes from `text`."""
-    if " " in text or not text[-1:].isalpha():
+    garbled or silent; a closing period makes it a complete utterance. Short phrases need it too: fr-FR "tu as"
+    came out garbled without it. The clip name still comes from `text`."""
+    if not text[-1:].isalpha():
         return [text, text]
+    if " " in text:
+        return [text + ".", text]
     return [text + ".", text[0].upper() + text[1:] + ".", text + " !", text]
 
 
