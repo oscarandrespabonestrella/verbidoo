@@ -20,7 +20,7 @@ function serviceWorker(): Plugin {
     writeBundle(_, bundle) {
       const built = Object.entries(bundle).filter(([f, out]) => f.startsWith('assets/') &&
         !(out.type === 'chunk' && out.facadeModuleId?.includes('node_modules')) && // Supabase: only cloud users load it, and it needs the network anyway
-        (/\.(js|css)$/.test(f) || (/\.woff2$/.test(f) && /latin/.test(f)))) // skip font subsets the app never uses (hebrew…)
+        (/\.(js|css)$/.test(f) || (f.endsWith('.woff2') && /latin/.test(f)))) // skip font subsets the app never uses (hebrew…)
         .map(([f]) => f)
       const fromPublic = [
         ...readdirSync(join(publicDir, 'img')).map((f) => `img/${f}`),
