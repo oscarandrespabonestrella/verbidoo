@@ -1,8 +1,19 @@
 import { describe, expect, test } from 'vitest'
 import { VERBS } from '../data/verbs'
 import {
-  DAY, NEW_PER_DAY, START_TENSES, TENSE_PATH, buildSession, levelFor, nextUnlock, pickKind, pushOutcome,
-  recommendations, review, tenseWeight, type Learner,
+  DAY,
+  NEW_PER_DAY,
+  START_TENSES,
+  TENSE_PATH,
+  buildSession,
+  levelFor,
+  nextUnlock,
+  pickKind,
+  pushOutcome,
+  recommendations,
+  review,
+  tenseWeight,
+  type Learner,
 } from './adaptive'
 import { makeQ, type Kind } from './games'
 
@@ -62,11 +73,13 @@ describe('progressive tenses', () => {
 
   test('games only quiz unlocked tenses', () => {
     const unlocked = ['pres', 'proche']
-    for (const v of VERBS) for (const kind of ['conjugate', 'complete', 'timetravel'] as Kind[]) for (let r = 0; r < 5; r++) {
-      const q = makeQ(kind, v, VERBS, 3, 'fr-FR', 'en-US', { unlocked })
-      if (q.tense) expect(unlocked).toContain(q.tense.id)
-      if (q.kind === 'timetravel') expect(q.to).not.toBe('past') // needs the passé composé
-    }
+    for (const v of VERBS)
+      for (const kind of ['conjugate', 'complete', 'timetravel'] as Kind[])
+        for (let r = 0; r < 5; r++) {
+          const q = makeQ(kind, v, VERBS, 3, 'fr-FR', 'en-US', { unlocked })
+          if (q.tense) expect(unlocked).toContain(q.tense.id)
+          if (q.kind === 'timetravel') expect(q.to).not.toBe('past') // needs the passé composé
+        }
   })
 })
 
@@ -83,11 +96,21 @@ test('difficulty per game follows recent accuracy, both ways', () => {
 })
 
 describe('mixed sessions', () => {
-  const MIXED: Kind[] = ['picture', 'listen', 'conjugate', 'complete', 'timetravel', 'translate', 'build', 'pronounce']
+  const MIXED: Kind[] = [
+    'picture',
+    'listen',
+    'conjugate',
+    'complete',
+    'timetravel',
+    'translate',
+    'build',
+    'pronounce',
+  ]
 
   test('a verb never answered right starts with recognition games', () => {
     const l = fresh()
-    for (let i = 0; i < 50; i++) expect(['picture', 'listen', 'translate']).toContain(pickKind(l, VERBS[0], MIXED, []))
+    for (let i = 0; i < 50; i++)
+      expect(['picture', 'listen', 'translate']).toContain(pickKind(l, VERBS[0], MIXED, []))
     l.verbs[VERBS[0].id] = { box: 2, due: 0, correct: 2, wrong: 0 }
     const seen = new Set(Array.from({ length: 300 }, () => pickKind(l, VERBS[0], MIXED, [])))
     expect(seen.size).toBeGreaterThan(5)
@@ -95,7 +118,10 @@ describe('mixed sessions', () => {
 
   test('the same game never runs three times in a row (when there is a choice)', () => {
     const l = fresh()
-    for (let i = 0; i < 50; i++) expect(pickKind(l, VERBS[0], ['picture', 'translate'], ['picture', 'picture'])).toBe('translate')
+    for (let i = 0; i < 50; i++)
+      expect(pickKind(l, VERBS[0], ['picture', 'translate'], ['picture', 'picture'])).toBe(
+        'translate',
+      )
     expect(pickKind(l, VERBS[0], ['conjugate'], ['conjugate', 'conjugate'])).toBe('conjugate') // single-game mode
   })
 
@@ -105,9 +131,10 @@ describe('mixed sessions', () => {
     l.stats['kind:picture'] = ok(10)
     l.stats['kind:translate'] = Array(10).fill(0)
     let seq = 0
-    const rnd = () => ((seq = (seq * 9301 + 49297) % 233280) / 233280)
+    const rnd = () => (seq = (seq * 9301 + 49297) % 233280) / 233280
     const counts = { picture: 0, translate: 0 }
-    for (let i = 0; i < 2000; i++) counts[pickKind(l, VERBS[0], ['picture', 'translate'], [], rnd) as 'picture' | 'translate']++
+    for (let i = 0; i < 2000; i++)
+      counts[pickKind(l, VERBS[0], ['picture', 'translate'], [], rnd) as 'picture' | 'translate']++
     expect(counts.translate).toBeGreaterThan(counts.picture * 2)
   })
 
@@ -121,9 +148,9 @@ describe('mixed sessions', () => {
   test('due reviews come first, error-prone verbs next, then new ones; daily new-verb cap respected', () => {
     const l = fresh()
     const [a, b, c, d] = VERBS
-    l.verbs[a.id] = { box: 3, due: NOW + DAY, correct: 3, wrong: 0 }  // fine, not due
-    l.verbs[b.id] = { box: 2, due: NOW - 1, correct: 2, wrong: 0 }    // due
-    l.verbs[c.id] = { box: 1, due: NOW + DAY, correct: 1, wrong: 3 }  // error-prone
+    l.verbs[a.id] = { box: 3, due: NOW + DAY, correct: 3, wrong: 0 } // fine, not due
+    l.verbs[b.id] = { box: 2, due: NOW - 1, correct: 2, wrong: 0 } // due
+    l.verbs[c.id] = { box: 1, due: NOW + DAY, correct: 1, wrong: 3 } // error-prone
     const plan = buildSession(l, VERBS, 10, undefined, NOW).map((v) => v.id)
     expect(plan[0]).toBe(b.id)
     expect(plan[1]).toBe(c.id)

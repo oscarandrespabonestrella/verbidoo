@@ -1,0 +1,5 @@
+# Bulk formatting commits; git blame skips them.
+# Enable locally: git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# style: format the codebase with oxfmt
+9b4a32b5a77f07b6bf2baa4540f12383ab925e5d

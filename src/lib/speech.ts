@@ -9,11 +9,18 @@ export const speechSupported = typeof window !== 'undefined' && 'speechSynthesis
 let voices: SpeechSynthesisVoice[] = []
 const listeners = new Set<() => void>()
 if (speechSupported) {
-  const load = () => { voices = speechSynthesis.getVoices(); listeners.forEach((l) => l()) }
+  const load = () => {
+    voices = speechSynthesis.getVoices()
+    listeners.forEach((l) => l())
+  }
   load()
   speechSynthesis.addEventListener('voiceschanged', load)
 }
-export const useVoices = () => useSyncExternalStore((l) => (listeners.add(l), () => listeners.delete(l)), () => voices)
+export const useVoices = () =>
+  useSyncExternalStore(
+    (l) => (listeners.add(l), () => listeners.delete(l)),
+    () => voices,
+  )
 
 const norm = (s: string) => s.replace('_', '-').toLowerCase()
 export function voiceFor(variant: Variant) {
@@ -26,7 +33,12 @@ export function voiceFor(variant: Variant) {
 }
 
 /** `voice`: play this recorded voice instead of the active child's choice (the "Listen" button in settings). */
-export interface SpeakOpts { rate?: number; voice?: VoiceStyle; onWord?: (charIndex: number) => void; onEnd?: () => void }
+export interface SpeakOpts {
+  rate?: number
+  voice?: VoiceStyle
+  onWord?: (charIndex: number) => void
+  onEnd?: () => void
+}
 let last: { parts: string[]; variant: Variant; opts: SpeakOpts } | null = null
 
 // ── Recorded learning languages: cloud neural ("natural") or open-source Piper ("classic") — see docs/AUDIO.md ──
@@ -44,13 +56,15 @@ export function clipDirs(variant: Variant, voice: VoiceStyle = activeVoice()): s
 export const hasRecordings = (variant: Variant) => clipDirs(variant, 'classic').length > 0
 export const canSpeak = (variant: Variant) => hasRecordings(variant) || speechSupported
 
-let token = 0                              // bumped by every new speak() — older playback stops itself
+let token = 0 // bumped by every new speak() — older playback stops itself
 let current: HTMLAudioElement | null = null
 let interrupt: (() => void) | null = null
 function stopAll() {
   token++
-  current?.pause(); current = null
-  interrupt?.(); interrupt = null
+  current?.pause()
+  current = null
+  interrupt?.()
+  interrupt = null
   if (speechSupported) speechSynthesis.cancel()
 }
 
@@ -61,14 +75,27 @@ function playClip(text: string, dir: string, rate: number, onWord?: (i: number) 
     a.playbackRate = rate
     a.preservesPitch = true // slow mode keeps the natural pitch
     let raf = 0
-    const done = (ok: boolean) => { cancelAnimationFrame(raf); a.onended = a.onerror = null; interrupt = null; resolve(ok) }
+    const done = (ok: boolean) => {
+      cancelAnimationFrame(raf)
+      a.onended = a.onerror = null
+      interrupt = null
+      resolve(ok)
+    }
     // Recordings have no word events: estimate the spoken position from playback progress for the read-along highlight.
-    const tick = () => { if (a.duration) onWord!(Math.floor((a.currentTime / a.duration) * text.length)); raf = requestAnimationFrame(tick) }
+    const tick = () => {
+      if (a.duration) onWord!(Math.floor((a.currentTime / a.duration) * text.length))
+      raf = requestAnimationFrame(tick)
+    }
     a.onended = () => done(true)
     a.onerror = () => done(false)
     current = a
     interrupt = () => done(true)
-    a.play().then(() => { if (onWord) raf = requestAnimationFrame(tick) }, () => done(false))
+    a.play().then(
+      () => {
+        if (onWord) raf = requestAnimationFrame(tick)
+      },
+      () => done(false),
+    )
   })
 }
 async function playRecorded(parts: string[], variant: Variant, opts: SpeakOpts, my: number) {
@@ -100,7 +127,10 @@ function synthesize(parts: string[], variant: Variant, opts: SpeakOpts) {
     u.voice = voice
     u.rate = opts.rate ?? 0.9
     if (opts.onWord) u.onboundary = (e) => e.name === 'word' && opts.onWord!(e.charIndex)
-    if (i === parts.length - 1) { u.onend = () => opts.onEnd?.(); u.onerror = () => opts.onEnd?.() }
+    if (i === parts.length - 1) {
+      u.onend = () => opts.onEnd?.()
+      u.onerror = () => opts.onEnd?.()
+    }
     speechSynthesis.speak(u)
   })
 }
@@ -116,4 +146,5 @@ export function speak(text: string | string[], variant: Variant, opts: SpeakOpts
 export const SLOW = 0.55
 export const repeatLast = () => last && speak(last.parts, last.variant, last.opts)
 /** Each syllable slowly, then the whole word (`whole` for multi-word verbs like "naar buiten gaan"). */
-export const speakSyllables = (syl: string[], variant: Variant, whole = syl.join('')) => speak([...syl, whole], variant, { rate: SLOW })
+export const speakSyllables = (syl: string[], variant: Variant, whole = syl.join('')) =>
+  speak([...syl, whole], variant, { rate: SLOW })

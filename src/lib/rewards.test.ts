@@ -1,10 +1,30 @@
 import { describe, expect, test } from 'vitest'
 import { wordMatches } from './games'
 import {
-  activeProfileId, addProfile, answer, dailyOf, eraseProgress, exportAll, learner, profileState, removeProfile,
-  setControls, setLanguages, switchProfile, xpIn,
+  activeProfileId,
+  addProfile,
+  answer,
+  dailyOf,
+  eraseProgress,
+  exportAll,
+  learner,
+  profileState,
+  removeProfile,
+  setControls,
+  setLanguages,
+  switchProfile,
+  xpIn,
 } from './progress'
-import { CHARACTERS, MISSIONS, addActive, dailyMissions, freshDaily, weekOf, weeklyChallenge, type Facts } from './rewards'
+import {
+  CHARACTERS,
+  MISSIONS,
+  addActive,
+  dailyMissions,
+  freshDaily,
+  weekOf,
+  weeklyChallenge,
+  type Facts,
+} from './rewards'
 
 const base: Facts = { xp: 0, bestStreak: 0, learned: 0, tenses: 2, weeklyWins: 0, missionsTotal: 0 }
 
@@ -17,7 +37,13 @@ describe('missions and challenges', () => {
       expect(m[0].id).toBe('answers')
       expect(dailyMissions(day)).toEqual(m)
     }
-    const variety = new Set(Array.from({ length: 30 }, (_, i) => dailyMissions(`2026-02-${String(i % 28 + 1).padStart(2, '0')}`).map((m) => m.id).join()))
+    const variety = new Set(
+      Array.from({ length: 30 }, (_, i) =>
+        dailyMissions(`2026-02-${String((i % 28) + 1).padStart(2, '0')}`)
+          .map((m) => m.id)
+          .join(),
+      ),
+    )
     expect(variety.size).toBeGreaterThan(3)
     expect(MISSIONS.length).toBe(6)
   })
@@ -38,13 +64,25 @@ describe('missions and challenges', () => {
   test('characters unlock from progress', () => {
     const open = (f: Facts) => CHARACTERS.filter((c) => c.unlocked(f)).map((c) => c.id)
     expect(open(base)).toEqual(['owl'])
-    expect(open({ ...base, xp: 250, bestStreak: 3, learned: 10, missionsTotal: 10, tenses: 6, weeklyWins: 1 })).toHaveLength(CHARACTERS.length)
+    expect(
+      open({
+        ...base,
+        xp: 250,
+        bestStreak: 3,
+        learned: 10,
+        missionsTotal: 10,
+        tenses: 6,
+        weeklyWins: 1,
+      }),
+    ).toHaveLength(CHARACTERS.length)
   })
 })
 
 test('word-by-word pronunciation feedback', () => {
   expect(wordMatches("J'écris mon nom.", 'je cris mon nom')).toEqual([
-    { word: "J'écris", ok: false }, { word: 'mon', ok: true }, { word: 'nom.', ok: true },
+    { word: "J'écris", ok: false },
+    { word: 'mon', ok: true },
+    { word: 'nom.', ok: true },
   ])
   expect(wordMatches('Je mange', 'je mange').every((m) => m.ok)).toBe(true)
 })
@@ -54,7 +92,8 @@ describe('progress store (in memory: no localStorage under test)', () => {
     setLanguages('es-ES', 'fr-FR')
     const missions = dailyMissions(new Date().toISOString().slice(0, 10))
     let paid: string[] = []
-    for (let i = 0; i < 12; i++) paid = paid.concat(answer('eat', true, { kind: 'picture' }).missions)
+    for (let i = 0; i < 12; i++)
+      paid = paid.concat(answer('eat', true, { kind: 'picture' }).missions)
     expect(paid).toContain('answers')
     expect(new Set(paid).size).toBe(paid.length) // never twice
     const before = learner(profileState(activeProfileId())).stats['kind:pronounce']
