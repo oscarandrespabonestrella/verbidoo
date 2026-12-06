@@ -32,7 +32,8 @@ No linter; `tsc --noEmit` is the type check. Optional cloud: `.env.example` → 
 
 | If you are | Open first |
 |---|---|
-| changing any verb, sentence, tense or engine rule | [docs/map/AGENTS.md](docs/map/AGENTS.md), then the card; afterwards [docs/AUDIO.md](docs/AUDIO.md) "After changing verbs" |
+| changing anything in `src/`, `supabase/` or `public/sw.js` | [docs/map/effects/CONTEXT.md](docs/map/effects/CONTEXT.md): the cards to open for that change |
+| changing any verb, sentence, tense or engine rule | the [change-content](docs/map/processes/change-content.md) card (tests, Wiktionary check, re-recording) |
 | adding a learning or interface language | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) "Adding a learning language" |
 | touching progress, profiles or sync | [docs/map/](docs/map/AGENTS.md) `state/` and `cloud/` clusters |
 | touching audio playback or recordings | [docs/AUDIO.md](docs/AUDIO.md) |

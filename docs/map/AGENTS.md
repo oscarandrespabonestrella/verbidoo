@@ -25,4 +25,6 @@ Cards for the nouns of this repo, so an agent can answer "what is X" and "what e
 
 Processes (how things move: answering, syncing, changing content, deploying): [processes/_index.md](processes/_index.md).
 
+About to change something? Start at [effects/CONTEXT.md](effects/CONTEXT.md): which cards to open for each kind of change.
+
 How to walk it, and what `live` / `leftover` / `ghost` mean: [CONTEXT.md](CONTEXT.md). Card rules: [_meta/schema.md](_meta/schema.md).

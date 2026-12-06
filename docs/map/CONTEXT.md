@@ -28,4 +28,4 @@ python -I docs/map/_tools/links.py docs/map
 | 1 catalog + stub cards | done |
 | 2 object cards filled | done: 21 cards verified 2026-12-06 @ 282c3ed7 |
 | 3 process cards (`processes/`) | done: 4 cards verified 2026-12-06 @ 459a7e32 |
-| 4 change-impact index (`effects/`) | not started |
+| 4 change-impact index (`effects/`) | done 2026-12-06; no outside consumers |
