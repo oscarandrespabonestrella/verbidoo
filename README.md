@@ -37,10 +37,10 @@ Verbidoo is a free, ad-free web app (installable as a PWA, works offline) that h
 
 ## Features
 
-- **60 everyday verbs**, each with a picture, real example sentences, translations and a full conjugation table. A comparison panel shows the same verb in the child's own language.
+- **60 everyday verbs**, each with a picture, real example sentences, translations and a full conjugation table. A comparison panel shows the same verb in the learner's own language.
 - **14 French and 11 Dutch tenses** that unlock step by step, from the present to the subjunctive.
 - **8 games**: Picture, Listen, Conjugate, Complete the ending, Time Travel, Translate, Build a sentence and Pronounce.
-- **Adaptive practice**: spaced repetition (Leitner boxes) brings back the verbs and tenses a child finds tricky.
+- **Adaptive practice**: spaced repetition (Leitner boxes) brings back the verbs and tenses a learner finds tricky.
 - **Real voices**: every French and Dutch phrase is pre-recorded, with a regional accent per variant, and plays offline.
 - **Missions, XP, badges and characters** to keep it fun, plus a gentle "break time" reminder.
 - **Several users per device**, each with their own profile, languages and progress.
@@ -50,7 +50,7 @@ Verbidoo is a free, ad-free web app (installable as a PWA, works offline) that h
 
 - **No account is needed.** Progress lives on the device (localStorage).
 - **No ads, trackers, analytics, chat or uploads.**
-- Cloud backup is **optional** and opened by a parent. Only a nickname, an avatar and learning progress are ever synced: never real names, emails of users or voice recordings.
+- Cloud backup is **optional** and opened by a parent. Only a nickname, an avatar and learning progress are ever synced: never real names, email addresses or voice recordings.
 - Automatic voice checking in the Pronounce game is **off by default**. It uses the browser's own speech recognition, which may send audio to the browser maker, so only a parent can turn it on. Users can always just listen and repeat instead.
 
 ## Run it locally
