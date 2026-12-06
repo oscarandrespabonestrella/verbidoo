@@ -2,7 +2,13 @@ import { describe, expect, it } from 'vitest'
 import { shouldShow, snoozed, type InstallState } from './install'
 
 const DAY = 86_400_000
-const base: InstallState = { visits: 3, achieved: true, dismissals: 0, snoozeUntil: 0, installed: false }
+const base: InstallState = {
+  visits: 3,
+  achieved: true,
+  dismissals: 0,
+  snoozeUntil: 0,
+  installed: false,
+}
 
 describe('install invitation', () => {
   it('waits for visits and an achievement, and needs a way to install', () => {

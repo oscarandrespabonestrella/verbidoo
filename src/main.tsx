@@ -6,6 +6,10 @@ import '@fontsource-variable/fredoka/wght.css'
 import '@fontsource-variable/red-hat-text/wght.css'
 import './index.css'
 
-createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js') // prod only: no stale cache during dev

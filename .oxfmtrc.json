@@ -3,5 +3,12 @@
   "semi": false,
   "singleQuote": true,
   "printWidth": 100,
-  "ignorePatterns": ["dist/**", "public/**", "coverage/**", "package-lock.json", "src/data/**", "**/*.md"]
+  "ignorePatterns": [
+    "dist/**",
+    "public/**",
+    "coverage/**",
+    "package-lock.json",
+    "src/data/**",
+    "**/*.md"
+  ]
 }

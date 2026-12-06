@@ -1,7 +1,13 @@
 {
   "name": "verbidoo",
-  "private": true,
   "version": "0.1.0",
+  "private": true,
+  "homepage": "https://verbidoo.quest",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oscarandrespabonestrella/verbidoo.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -33,11 +39,5 @@
     "typescript": "^7.0.2",
     "vite": "^8.3.8",
     "vitest": "^5.1.0"
-  },
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/oscarandrespabonestrella/verbidoo.git"
-  },
-  "homepage": "https://verbidoo.quest"
+  }
 }
