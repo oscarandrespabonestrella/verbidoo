@@ -7,12 +7,13 @@ Verbidoo (formerly "Verb Adventure"; `verbidoo` in the service worker) is a loca
 ```bash
 npm run dev            # http://localhost:5173 (reachable from phones on the LAN)
 npm run build          # tsc --noEmit && vite build (fills sw.js VERSION/PRECACHE in dist/)
+npm run lint           # oxlint (.oxlintrc.json); warnings are known debt, errors fail CI
 npm test               # vitest run src; single file: npx vitest run <path>; by name: -t "<name>"
 npm run check:fr       # engine forms vs Wiktionary (fr, nl, es, pt); check:nl for Dutch only
 npm run audio:list     # regenerate every public/audio/**/phrases.json
 ```
 
-No linter; `tsc --noEmit` is the type check. Optional cloud: `.env.example` → `.env.local`.
+Linter: oxlint (no formatter); `tsc --noEmit` is the type check. Optional cloud: `.env.example` → `.env.local`.
 
 ## Where things live
 

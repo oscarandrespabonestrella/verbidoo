@@ -22,7 +22,7 @@ function regularPres(l: ItLemma, p: number) {
   let end = PRES[c][p], root = stem, spelling = false
   if (l.isc && [0, 1, 2, 5].includes(p)) root += 'isc'
   if (c === 'are' && /[cg]$/.test(root) && end.startsWith('i')) { root += 'h'; spelling = true } // giocare → giochi, giochiamo
-  if (/i$/.test(root) && end.startsWith('i')) { end = end.slice(1); spelling = true }             // mangiare → mangi, mangiamo
+  if (root.endsWith('i') && end.startsWith('i')) { end = end.slice(1); spelling = true }             // mangiare → mangi, mangiamo
   return { word: root + end, spelling }
 }
 
